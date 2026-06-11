@@ -1,2 +1,2 @@
 # rock-paper-scissors
-simple rock paper scissors game in js
+Simple rock paper scissors game in js played in the console
