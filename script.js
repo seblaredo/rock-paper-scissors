@@ -3,12 +3,12 @@ console.log("Hello World");
 
 
 function getComputerChoice() {
-    let intChoice = Math.trunc(Math.random()*3);
+    let intChoice = Math.trunc(Math.random() * 3);
     let stringChoice;
-    switch(intChoice){
-        case 0:  stringChoice = "rock"; break;
-        case 1:  stringChoice = "paper"; break;
-        case 2:  stringChoice = "scissors"; break;
+    switch (intChoice) {
+        case 0: stringChoice = "rock"; break;
+        case 1: stringChoice = "paper"; break;
+        case 2: stringChoice = "scissors"; break;
     }
     return stringChoice;
 }
@@ -17,13 +17,13 @@ function getHumanChoice() {
     return prompt("What is your move?");
 }
 
-function humanLost(humanChoice, computerChoice){
+function humanLost(humanChoice, computerChoice) {
     let humanLost = false;
-    if (humanChoice === "rock" && computerChoice === "paper"){
+    if (humanChoice === "rock" && computerChoice === "paper") {
         humanLost = true;
-    } else if (humanChoice === "paper" && computerChoice === "scissors"){
+    } else if (humanChoice === "paper" && computerChoice === "scissors") {
         humanLost = true;
-    } else if (humanChoice === "scissors" && computerChoice === "rock"){
+    } else if (humanChoice === "scissors" && computerChoice === "rock") {
         humanLost = true;
     }
     return humanLost;
@@ -31,19 +31,19 @@ function humanLost(humanChoice, computerChoice){
 
 
 
-function playGame(){
-    function playRound(humanChoice, computerChoice){
+function playGame() {
+    function playRound(humanChoice, computerChoice) {
         let lowercaseHumanChoice = humanChoice.toLowerCase();
         let lowercaseComputerChoice = computerChoice.toLowerCase();
         let winner;
-        if (lowercaseHumanChoice === lowercaseComputerChoice){
-            console.log("Its a tie!");
+        if (lowercaseHumanChoice === lowercaseComputerChoice) {
+            latestDisplay.textContent = "Its a tie!";
             winner = "none";
-        } else if (humanLost(lowercaseHumanChoice, lowercaseComputerChoice)){
-            console.log(`You lose! ${lowercaseComputerChoice} beats ${lowercaseHumanChoice}`);
+        } else if (humanLost(lowercaseHumanChoice, lowercaseComputerChoice)) {
+            latestDisplay.textContent = `You lose! ${lowercaseComputerChoice} beats ${lowercaseHumanChoice}`;
             winner = "computer";
         } else {
-            console.log(`You win! ${lowercaseHumanChoice} beats ${lowercaseComputerChoice}`)
+            latestDisplay.textContent = `You win! ${lowercaseHumanChoice} beats ${lowercaseComputerChoice}`;
             winner = "player";
         }
         return winner;
@@ -51,21 +51,34 @@ function playGame(){
     let humanScore = 0;
     let computerScore = 0;
 
-    for (let i = 0; i < 5; i++){
-        switch(playRound(getHumanChoice(), getComputerChoice())){
-            case "player": ++humanScore; break;
-            case "computer": ++computerScore; break;
-            default: break;
-        }
-    }
+    const buttons = document.querySelector(".options");
+    const latestDisplay = document.querySelector(".latest");
+    const playerDisplay = document.querySelector(".scoreP");
+    const compDisplay = document.querySelector(".scoreC");
+    const winnerDisplay = document.querySelector(".winner");
 
-    if (humanScore > computerScore){
-        console.log(`You win! Score: ${humanScore} vs ${computerScore}`);
-    } else if (computerScore > humanScore) {
-        console.log(`You lose! Score: ${humanScore} vs ${computerScore}`)
-    } else {
-        console.log(`Score tied at ${humanScore}`);
-    }
+    buttons.addEventListener('click', function handler(e) {
+        let option = "";
+        let target = e.target;
+        option = target.id;
+        winner = playRound(option, getComputerChoice());
+        if (winner === "player") {
+            playerDisplay.textContent = `Player: ${++humanScore}`;
+        } else if (winner === "computer") {
+            compDisplay.textContent = `Computer: ${++computerScore}`;
+        }
+
+        if (humanScore >= 5 || computerScore >= 5) {
+            buttons.removeEventListener('click', handler);
+            if (humanScore > computerScore) {
+                winnerDisplay.textContent = `You win! Score: ${humanScore} vs ${computerScore}`;
+            } else {
+                winnerDisplay.textContent = `You lose! Score: ${humanScore} vs ${computerScore}`;
+            }
+        }
+    });
+
+
 }
 
 playGame();
